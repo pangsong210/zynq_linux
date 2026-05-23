@@ -916,7 +916,6 @@ struct macb {
 
 	struct mii_bus		*mii_bus;
 	struct phy_device	*phy_dev;
-	struct device_node	*phy_node;
 	int 			link;
 	int 			speed;
 	int 			duplex;
@@ -945,11 +944,13 @@ struct macb {
 	int			phc_index;
 	unsigned int		ns_incr;
 	unsigned int		subns_incr;
-
 	struct tasklet_struct   hresp_err_tasklet;
 
 	/* holds value of rx watermark value for pbuf_rxcutthru register */
 	u16			rx_watermark;
+	
+	struct device_node *phy_node;
+	int phy_irq;
 };
 
 static inline bool macb_is_gem(struct macb *bp)
